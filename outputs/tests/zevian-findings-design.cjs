@@ -14,7 +14,7 @@ const base=process.env.ZEVIAN_TEST_URL||pathToFileURL(path.resolve(__dirname,'..
   });
   // Check the normal saved sample flow, without design-preview parameters.
   await page.goto(base);
-  assert.deepEqual(await page.locator('.finding-label').allTextContents(),['Positive replies, fewer meetings','SDR performance and unequal allocation','More meetings, fewer opportunities']);
+  assert.deepEqual(await page.locator('.finding-label').allTextContents(),['Interested replies, but fewer meetings','Two reps may have harder accounts','More meetings, fewer possible sales']);
   assert.equal(await page.locator('.finding-row[data-read="false"]').count(),2);
   assert.equal(await page.locator('.finding-row[data-read="true"]').count(),1);
   assert.equal(await page.locator('#file, #dropzone, .match-options').count(),0);
@@ -58,6 +58,8 @@ const base=process.env.ZEVIAN_TEST_URL||pathToFileURL(path.resolve(__dirname,'..
    assert.equal(Math.round((await page.locator('.review-drawer').boundingBox()).width),675);
    const styles=await page.locator('.finding-badge').last().evaluate(e=>{const s=getComputedStyle(e);return {font:s.fontFamily,weight:s.fontWeight,height:s.height};});
    assert(styles.font.includes('Plus Jakarta Sans'));assert.equal(styles.weight,'400');assert.equal(styles.height,'24px');
+   assert.match(await page.locator('.finding-confidence-badge').innerText(),/^Confidence: (Medium|Low)$/);
+   assert(await page.locator('.finding-confidence-reason').isVisible());
    const tabs=page.getByRole('tab');
    for(let i=0;i<await tabs.count();i++){
     await tabs.nth(i).click();assert.equal(await tabs.nth(i).getAttribute('aria-selected'),'true');

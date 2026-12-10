@@ -38,3 +38,8 @@ button.finding-badge{cursor:pointer}.finding-badge.neutral{background:var(--stat
 .finding-scroll:has(.design-findings-table)+.flow-footer>.btn:not(.primary){font-weight:500}
 @media(max-width:600px){.finding-design-drawer:not(:has(.impact)) .finding-metrics>div:first-child,.finding-design-drawer:not(:has(.impact)) .finding-metrics>div:nth-child(2){min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}html{scroll-behavior:auto}}
+.finding-discovery-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.finding-design-drawer .finding-discovery-heading h3{font-size:15px;line-height:20px;font-weight:400;color:var(--text-muted);margin:0}
+.finding-confidence-badge{font-size:11px;font-weight:500;line-height:20px;padding:0 8px;border:1px solid var(--confidence-border);border-radius:999px;background:var(--confidence-background);color:var(--confidence-medium-text)}
+.finding-confidence-badge.low{color:var(--confidence-low-text)}
+.finding-design-drawer .review-section>p.finding-confidence-reason{font-size:11px;line-height:20px;color:var(--text-muted);margin:4px 0 8px}
